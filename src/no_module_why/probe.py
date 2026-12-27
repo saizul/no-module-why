@@ -72,7 +72,8 @@ stdlib = sysconfig.get_path("stdlib")
 print("\n@@" + json.dumps({
     "version": list(sys.version_info[:3]), "executable": sys.executable, "prefix": sys.prefix,
     "base_prefix": sys.base_prefix, "path": sys.path, "found": found, "missing": missing, "plain": plain,
-    "dists": dists, "similar": sorted(similar), "stdlib_names": sorted(getattr(sys, "stdlib_module_names", ())), "stdlib": stdlib,
+    "dists": dists, "similar": sorted(similar), "stdlib": stdlib,
+    "stdlib_names": sorted(getattr(sys, "stdlib_module_names", ())),
     "managed": os.path.exists(os.path.join(stdlib, "EXTERNALLY-MANAGED")),
 }))
 """
